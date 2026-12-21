@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { projects } from '../../data/projects';
+import MazeSystemMap from '../../components/MazeSystemMap.astro';
 
 export function getStaticPaths() {
 	return projects.filter((project) => project.slug !== 'capture-the-flag' && project.slug !== 'x-ray').map((project) => ({
@@ -42,7 +43,7 @@ const withBase = (path: string) => (path.startsWith('/') ? `${base}${path.slice(
 						<img src={withBase(project.image)} alt={`Project image: ${project.title}`} />
 					</div>
 				</div>
-			) : (
+			) : project.slug === 'maze-solver' ? null : (
 				<div class={`article-image article-image--${'detailImageMode' in project ? project.detailImageMode : project.imageMode}`}>
 					<img src={withBase(project.image)} alt={`Project image: ${project.title}`} />
 				</div>
@@ -133,6 +134,63 @@ const withBase = (path: string) => (path.startsWith('/') ? `${base}${path.slice(
 						</section>
 					)}
 
+				</div>
+			) : project.slug === 'maze-solver' && 'videos' in project ? (
+				<div class="maze-story">
+					<section class="maze-section" aria-labelledby="maze-action-title">
+						<div class="maze-section-copy">
+							<p class="eyebrow">01 / Demo</p>
+							<h2 id="maze-action-title">Live<br /><em>demo.</em></h2>
+							<p>{project.body[0]}</p>
+						</div>
+						<figure class="maze-media maze-media--portrait">
+							<div class="rover-video-frame project-video-frame--portrait">
+								<video autoplay muted loop controls preload="metadata" playsinline data-rover-video poster={withBase(project.videos[0].poster)}>
+									<source src={withBase(project.videos[0].src)} type="video/mp4" />
+									Your browser does not support embedded video.
+								</video>
+							</div>
+							<figcaption>Live run · EPFL lab, Dec 2026</figcaption>
+						</figure>
+					</section>
+
+					<section class="maze-section maze-section--reverse" aria-labelledby="maze-build-title">
+						<figure class="maze-media maze-media--square">
+							<div class="rover-video-frame project-video-frame--square">
+								<video autoplay muted loop controls preload="metadata" playsinline data-rover-video poster={withBase(project.videos[1].poster)}>
+									<source src={withBase(project.videos[1].src)} type="video/mp4" />
+									Your browser does not support embedded video.
+								</video>
+							</div>
+							<figcaption>Assembly sequence · CAD</figcaption>
+						</figure>
+						<div class="maze-section-copy">
+							<p class="eyebrow">02 / Assembly</p>
+							<h2 id="maze-build-title">Mechanical<br /><em>assembly.</em></h2>
+							<p>{project.body[1]}</p>
+						</div>
+					</section>
+
+					<section class="maze-map-section" aria-labelledby="maze-map-title">
+						<div class="maze-map-heading">
+							<div>
+								<p class="eyebrow">03 / System map</p>
+								<h2 id="maze-map-title">System<br /><em>overview.</em></h2>
+							</div>
+							<p>The camera finds the ball, the Wemos decides how to tilt, the servos move the board and the camera sees the result. The browser app and the hand controller plug into the same loop.</p>
+						</div>
+						<MazeSystemMap />
+					</section>
+
+					<section class="rover-repo-link maze-links">
+						<p class="eyebrow">04 / Source</p>
+						<div class="maze-links-list">
+							{'sourceLinks' in project && project.sourceLinks.map((source) => (
+								<a class="repo-link" href={source.url} target="_blank" rel="noreferrer">{source.label} <span>-></span></a>
+							))}
+							<a class="repo-link" href={project.repo} target="_blank" rel="noreferrer">Open repository on GitHub <span>-></span></a>
+						</div>
+					</section>
 				</div>
 			) : project.body.length > 0 ? (
 					<div class="article-content">

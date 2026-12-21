@@ -1,0 +1,74 @@
+---
+// Signal map of the A-Maze-ing Solver, redrawn from the project report's system map.
+type Node = {
+	id: string;
+	x: number;
+	y: number;
+	w: number;
+	h: number;
+	index: string;
+	title: string;
+	sub: string;
+	lines: string[];
+};
+
+const nodes: Node[] = [
+	{ id: 'camera', x: 20, y: 70, w: 230, h: 170, index: '01', title: 'ESP32-CAM', sub: 'Vision · images · web', lines: ['Locates the ball', 'Streams frames', 'Relays commands'] },
+	{ id: 'wemos', x: 385, y: 70, w: 230, h: 170, index: '02', title: 'Wemos D1 R32', sub: 'Planning · control · 100 Hz', lines: ['Picks a waypoint', 'Computes target tilt', 'Drives the servos'] },
+	{ id: 'maze', x: 750, y: 70, w: 230, h: 170, index: '03', title: 'Servos & maze', sub: 'Two axes · 300 mm', lines: ['Servos turn the cranks', 'Linkages tilt the board', 'The ball rolls'] },
+	{ id: 'imu', x: 750, y: 390, w: 230, h: 110, index: '04', title: 'MPU6500', sub: 'Tilt sensor · on the board', lines: ['Measures roll + pitch'] },
+	{ id: 'web', x: 20, y: 340, w: 230, h: 130, index: '05', title: 'Live Control', sub: 'Browser · phone or laptop', lines: ['Detects the walls', 'Chooses a goal'] },
+	{ id: 'hand', x: 20, y: 530, w: 230, h: 110, index: '06', title: 'Hand controller', sub: 'Manual mode', lines: ['Reads the hand tilt'] },
+];
+
+type Edge = { d: string; label: string; lx: number; ly: number; anchor?: 'start' | 'middle' | 'end'; kind: 'loop' | 'optical' | 'aux' };
+
+const edges: Edge[] = [
+	{ d: 'M250 120 H379', label: 'Ball x, y · UART', lx: 317, ly: 112, anchor: 'middle', kind: 'loop' },
+	{ d: 'M250 195 H379', label: 'Map + goal · UART', lx: 317, ly: 187, anchor: 'middle', kind: 'aux' },
+	{ d: 'M615 155 H744', label: 'Two PWM signals', lx: 682, ly: 147, anchor: 'middle', kind: 'loop' },
+	{ d: 'M865 70 V24 H135 V64', label: 'Camera frames · 240 × 240 RGB565', lx: 500, ly: 16, anchor: 'middle', kind: 'optical' },
+	{ d: 'M865 240 V384', label: 'Board motion', lx: 875, ly: 316, anchor: 'start', kind: 'aux' },
+	{ d: 'M750 445 H560 V246', label: 'Roll + pitch · I²C', lx: 655, ly: 437, anchor: 'middle', kind: 'aux' },
+	{ d: 'M95 240 V334', label: 'JPEG · Wi-Fi', lx: 87, ly: 291, anchor: 'end', kind: 'aux' },
+	{ d: 'M175 340 V246', label: 'Map + goal · WebSocket', lx: 183, ly: 291, anchor: 'start', kind: 'aux' },
+	{ d: 'M250 585 H440 V246', label: 'Tilt + enable · ESP-NOW', lx: 345, ly: 577, anchor: 'middle', kind: 'aux' },
+];
+---
+
+<div class="sysmap" role="img" aria-label="Signal map: the ESP32-CAM sends the ball position to the Wemos D1 R32, which drives two servos that tilt the maze; the camera sees the result, closing the loop. A tilt sensor, the Live Control browser app and a hand controller feed the same loop.">
+	<div class="sysmap-scroll">
+		<svg viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+			<defs>
+				<marker id="sysmap-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+					<path d="M0 0 L8 4 L0 8 z" fill="currentColor" />
+				</marker>
+			</defs>
+
+			{edges.map((edge) => (
+				<g class={`sysmap-edge sysmap-edge--${edge.kind}`}>
+					<path d={edge.d} marker-end="url(#sysmap-arrow)" />
+					<text x={edge.lx} y={edge.ly} text-anchor={edge.anchor ?? 'start'}>{edge.label}</text>
+				</g>
+			))}
+
+			{nodes.map((node) => (
+				<g class={`sysmap-node sysmap-node--${node.id}`}>
+					<rect x={node.x} y={node.y} width={node.w} height={node.h} />
+					<text class="sysmap-index" x={node.x + node.w - 16} y={node.y + 26} text-anchor="end">{node.index}</text>
+					<text class="sysmap-sub" x={node.x + 16} y={node.y + 26}>{node.sub}</text>
+					<text class="sysmap-title" x={node.x + 16} y={node.y + 60}>{node.title}</text>
+					{node.lines.map((line, i) => (
+						<text class="sysmap-line" x={node.x + 16} y={node.y + 92 + i * 22}>{line}</text>
+					))}
+				</g>
+			))}
+		</svg>
+	</div>
+
+	<ul class="sysmap-legend">
+		<li><span class="sysmap-key sysmap-key--loop"></span>Control loop</li>
+		<li><span class="sysmap-key sysmap-key--optical"></span>Seen by the camera</li>
+		<li><span class="sysmap-key sysmap-key--aux"></span>Setup, sensing &amp; manual input</li>
+	</ul>
+</div>

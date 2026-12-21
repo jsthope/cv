@@ -274,6 +274,13 @@ a {
 	transform: none;
 }
 
+.project-six {
+	bottom: 4%;
+	left: calc(50% - clamp(65px, 6vw, 100px));
+	width: clamp(130px, 12vw, 200px);
+	transform: none;
+}
+
 .project-image {
 	position: relative;
 	overflow: hidden;
@@ -302,6 +309,10 @@ a {
 
 .project-five .project-image {
 	aspect-ratio: 16 / 9;
+}
+
+.project-six .project-image {
+	aspect-ratio: 1 / 1;
 }
 
 .project-image img {
@@ -1463,6 +1474,19 @@ a {
 	max-width: 800px;
 }
 
+.rover-video-frame.project-video-frame--portrait {
+	aspect-ratio: 9 / 16;
+}
+
+.rover-video-frame.project-video-frame--square {
+	aspect-ratio: 1 / 1;
+	background: #fff;
+}
+
+.rover-video-frame.project-video-frame--square video {
+	object-fit: contain;
+}
+
 .rover-video-frame {
 	position: relative;
 	overflow: hidden;
@@ -1539,6 +1563,234 @@ a {
 }
 
 .rover-repo-link .repo-link {
+	margin: 0;
+}
+
+.maze-story {
+	margin-top: 2rem;
+}
+
+.maze-story > .maze-section:first-child {
+	margin-top: 0;
+	padding-top: 1.5rem;
+	border-top: 1px solid rgba(242, 240, 235, 0.2);
+}
+
+.maze-section {
+	display: grid;
+	grid-template-columns: 1.15fr 1fr;
+	align-items: center;
+	gap: clamp(2rem, 6vw, 6rem);
+	margin-top: 8rem;
+}
+
+.maze-section--reverse {
+	grid-template-columns: 1.2fr 1fr;
+}
+
+.maze-section-copy {
+	min-width: 0;
+	max-width: 30rem;
+}
+
+.maze-section--reverse .maze-section-copy {
+	justify-self: end;
+}
+
+.maze-section-copy h2 {
+	margin: 0 0 2rem;
+	font-size: clamp(2.6rem, 4.6vw, 4.6rem);
+	font-weight: 500;
+	letter-spacing: -0.09em;
+	line-height: 0.88;
+	color: #f4f1eb;
+}
+
+.maze-section-copy h2 em {
+	font-style: normal;
+	font-weight: 400;
+	color: #a6a39c;
+}
+
+.maze-section-copy > p:not(.eyebrow) {
+	margin: 0;
+	font-size: 0.95rem;
+	line-height: 1.7;
+	color: #bbb7af;
+}
+
+.maze-media {
+	margin: 0;
+}
+
+.maze-media--portrait {
+	width: min(100%, 340px);
+	justify-self: end;
+}
+
+.maze-media figcaption {
+	padding-top: 0.9rem;
+	font-family: 'DM Mono', monospace;
+	font-size: 0.56rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #77746e;
+}
+
+.maze-map-section {
+	margin-top: 9rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid rgba(242, 240, 235, 0.2);
+}
+
+.maze-map-heading {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: end;
+	gap: 2rem;
+	margin-bottom: 3.5rem;
+}
+
+.maze-map-heading h2 {
+	margin: 0;
+	font-size: clamp(2.6rem, 4.6vw, 4.6rem);
+	font-weight: 500;
+	letter-spacing: -0.09em;
+	line-height: 0.88;
+	color: #f4f1eb;
+}
+
+.maze-map-heading h2 em {
+	font-style: normal;
+	font-weight: 400;
+	color: #a6a39c;
+}
+
+.maze-map-heading > p {
+	max-width: 26rem;
+	justify-self: end;
+	margin: 0;
+	font-size: 0.92rem;
+	line-height: 1.65;
+	color: #bbb7af;
+}
+
+.sysmap-scroll {
+	overflow-x: auto;
+}
+
+.sysmap svg {
+	display: block;
+	width: 100%;
+	min-width: 760px;
+	height: auto;
+	color: #6f6c66;
+}
+
+.sysmap-node rect {
+	fill: #0f0f0f;
+	stroke: rgba(242, 240, 235, 0.22);
+	stroke-width: 1;
+}
+
+.sysmap-node--camera rect,
+.sysmap-node--wemos rect,
+.sysmap-node--maze rect {
+	stroke: rgba(242, 240, 235, 0.55);
+}
+
+.sysmap-title {
+	font-family: 'Manrope', Arial, sans-serif;
+	font-size: 22px;
+	font-weight: 500;
+	letter-spacing: -0.04em;
+	fill: #f4f1eb;
+}
+
+.sysmap-sub,
+.sysmap-index,
+.sysmap-edge text {
+	font-family: 'DM Mono', monospace;
+	font-size: 9px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.sysmap-sub,
+.sysmap-index {
+	fill: #77746e;
+}
+
+.sysmap-line {
+	font-family: 'Manrope', Arial, sans-serif;
+	font-size: 13px;
+	fill: #a6a39c;
+}
+
+.sysmap-edge path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1;
+}
+
+.sysmap-edge text {
+	fill: #85817a;
+}
+
+.sysmap-edge--loop,
+.sysmap-edge--optical {
+	color: #e6e3dc;
+}
+
+.sysmap-edge--loop text,
+.sysmap-edge--optical text {
+	fill: #d8d5ce;
+}
+
+.sysmap-edge--optical path {
+	stroke-dasharray: 4 5;
+}
+
+.sysmap-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.8rem 2.2rem;
+	margin: 1.6rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-family: 'DM Mono', monospace;
+	font-size: 0.56rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #77746e;
+}
+
+.sysmap-legend li {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+}
+
+.sysmap-key {
+	width: 28px;
+	border-top: 1px solid #6f6c66;
+}
+
+.sysmap-key--loop {
+	border-top-color: #e6e3dc;
+}
+
+.sysmap-key--optical {
+	border-top: 1px dashed #e6e3dc;
+}
+
+.maze-links-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 2.2rem;
+}
+
+.maze-links .repo-link {
 	margin: 0;
 }
 
@@ -1733,6 +1985,34 @@ a {
 }
 
 @media (max-width: 800px) {
+	.maze-map-heading {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.maze-map-heading > p {
+		justify-self: start;
+	}
+
+	.maze-section,
+	.maze-section--reverse {
+		grid-template-columns: minmax(0, 1fr);
+		margin-top: 5rem;
+	}
+
+	.maze-section--reverse .maze-section-copy {
+		grid-row: 1;
+		justify-self: start;
+	}
+
+	.maze-media--portrait {
+		justify-self: start;
+	}
+
+	.maze-links {
+		flex-direction: column;
+		align-items: start;
+	}
+
 	.home-shell,
 	.project-page {
 		padding: 1.25rem 1.1rem 1.5rem;
@@ -1787,7 +2067,8 @@ a {
 	.project-two,
 	.project-three,
 	.project-four,
-	.project-five {
+	.project-five,
+	.project-six {
 		position: relative;
 		top: auto;
 		right: auto;
@@ -1819,6 +2100,11 @@ a {
 	.project-five {
 		grid-column: 1 / 6;
 		margin-top: 1rem;
+	}
+
+	.project-six {
+		grid-column: 6 / 9;
+		margin-top: 2rem;
 	}
 
 	.project-label {

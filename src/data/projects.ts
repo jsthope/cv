@@ -102,6 +102,37 @@ export const projects = [
 			'This project links to the CTF Career archive, where the teams and communities behind my hacking journey are collected.',
 		],
 	},
+	{
+		slug: 'maze-solver',
+		title: 'A-Maze-ing Solver',
+		category: 'Robotics / EPFL',
+		year: 'Project 06',
+		index: '06',
+		image: '/hacking/maze-solver.webp',
+		imageMode: 'dark',
+		className: 'project-six',
+		repo: 'https://github.com/epfl-cs358/2026fa-A-Maze-ing-solver',
+		videos: [
+			{
+				src: '/hacking/maze-solver-demo.mp4',
+				poster: '/hacking/maze-solver-demo-poster.jpg',
+				orientation: 'portrait',
+			},
+			{
+				src: '/hacking/maze-solver-assembly.mp4',
+				poster: '/hacking/maze-solver-assembly-poster.jpg',
+				orientation: 'square',
+			},
+		],
+		intro: 'A tilting maze that rolls a ball to the goal by itself, built for CS-358 Making Intelligent Things at EPFL in autumn 2026.',
+		body: [
+			'An ESP32-CAM mounted above the board tracks the red ball in 240 × 240 frames and sends its coordinates over UART. A Wemos D1 R32 uses the wall map and the selected goal to plan a route, then tilts the board with two servos through a gimbal and pushrod linkage, speeding up on straights and braking before turns.',
+			'No laptop is needed: opening the camera\'s address in a browser maps the walls from camera images and lets you pick a goal. The walls are removable, so moving them makes a new maze without changing the machine, and a handheld controller lets you steer the ball yourself.',
+		],
+		sourceLinks: [
+			{ label: 'Project website', url: 'https://epfl-cs358.github.io/2026fa-A-Maze-ing-solver/' },
+		],
+	},
 ] as const;
 
 export const ctfTeams = [
