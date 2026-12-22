@@ -182,7 +182,7 @@ a {
 .hero {
 	position: relative;
 	max-width: 1500px;
-	min-height: calc(100svh - 4.8rem);
+	min-height: max(calc(100svh - 4.8rem), 540px);
 	margin: 0 auto;
 }
 
@@ -240,16 +240,18 @@ a {
 	transition-delay: 0s;
 }
 
+/* Card widths are capped by the free height around the title, so nothing overlaps on short screens. */
 .project-one {
-	top: 9%;
-	left: 8%;
+	top: 5%;
+	left: 6%;
+	width: clamp(120px, min(15vw, calc((51svh - 83px) * 0.8)), 255px);
 	transform: none;
 }
 
 .project-two {
-	top: 16%;
-	right: 8%;
-	width: clamp(190px, 20vw, 330px);
+	top: 8%;
+	right: 6%;
+	width: clamp(150px, min(20vw, calc((42svh - 4.35vw - 85px) * 1.6)), 330px);
 	transform: none;
 }
 
@@ -261,9 +263,9 @@ a {
 }
 
 .project-four {
-	right: 18%;
-	bottom: 8%;
-	width: clamp(150px, 15vw, 240px);
+	right: 14%;
+	bottom: 3%;
+	width: clamp(110px, min(15vw, calc(47svh - 4vw - 77px)), 240px);
 	transform: none;
 }
 
@@ -275,10 +277,10 @@ a {
 }
 
 .project-six {
-	bottom: 4%;
-	left: calc(50% - clamp(65px, 6vw, 100px));
-	width: clamp(130px, 12vw, 200px);
-	transform: none;
+	bottom: 3%;
+	left: 50%;
+	width: clamp(100px, min(12vw, calc((46svh - 4vw - 121px) * 1.25)), 200px);
+	transform: translateX(-50%);
 }
 
 .project-image {
@@ -312,7 +314,7 @@ a {
 }
 
 .project-six .project-image {
-	aspect-ratio: 1 / 1;
+	aspect-ratio: 5 / 4;
 }
 
 .project-image img {
