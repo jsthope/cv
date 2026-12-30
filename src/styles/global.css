@@ -283,6 +283,13 @@ a {
 	transform: translateX(-50%);
 }
 
+.project-seven {
+	top: 4%;
+	left: 50%;
+	width: clamp(130px, min(17vw, calc((43svh - 4.35vw - 95px) * 1.5)), 270px);
+	transform: translateX(-50%);
+}
+
 .project-image {
 	position: relative;
 	overflow: hidden;
@@ -315,6 +322,10 @@ a {
 
 .project-six .project-image {
 	aspect-ratio: 5 / 4;
+}
+
+.project-seven .project-image {
+	aspect-ratio: 16 / 9;
 }
 
 .project-image img {
@@ -1318,6 +1329,153 @@ a {
 	margin-top: 0.6rem;
 }
 
+/* Hopy write-up: same page layout as jsthope.github.io/hopy (one centred 980px column) */
+.hopy-article-page {
+	max-width: 980px;
+	margin: 5rem auto 6rem;
+}
+
+.hopy-article-page .article-heading {
+	display: block;
+	margin-bottom: 1rem;
+}
+
+.hopy-article-page .article-heading h1 {
+	margin: 0;
+	padding-bottom: 0.6rem;
+	border-bottom: 1px solid rgba(242, 240, 235, 0.18);
+	font-size: 2.25rem;
+	font-weight: 600;
+	letter-spacing: -0.04em;
+	line-height: 1.25;
+}
+
+.markdown-article.hopy-article {
+	max-width: none;
+	margin: 0;
+}
+
+.markdown-article.hopy-article h2,
+.markdown-article.hopy-article h2:first-of-type {
+	margin: 2rem 0 1rem;
+	padding: 0 0 0.45rem;
+	border-top: 0;
+	border-bottom: 1px solid rgba(242, 240, 235, 0.18);
+	font-size: 1.5rem;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.25;
+}
+
+.markdown-article.hopy-article p,
+.markdown-article.hopy-article > p:first-child,
+.markdown-article.hopy-article li {
+	max-width: none;
+	font-family: inherit;
+	font-size: 1rem;
+	letter-spacing: normal;
+	line-height: 1.55;
+	text-transform: none;
+	color: inherit;
+}
+
+.markdown-article.hopy-article p,
+.markdown-article.hopy-article > p:first-child {
+	margin: 0 0 1rem;
+}
+
+.markdown-article.hopy-article ul {
+	max-width: none;
+	margin: 0 0 1rem;
+	padding-left: 2rem;
+}
+
+.markdown-article.hopy-article li {
+	margin-bottom: 0.25rem;
+	padding-left: 0;
+}
+
+.hopy-article strong {
+	font-weight: 600;
+	color: #f2f0eb;
+}
+
+.hopy-figure {
+	margin: 1rem 0;
+}
+
+.markdown-article .hopy-figure img {
+	height: auto;
+	max-height: none;
+	margin: 0;
+	border: 1px solid rgba(242, 240, 235, 0.12);
+}
+
+.hopy-math {
+	max-width: 100%;
+	margin: 1.25rem 0;
+	overflow-x: auto;
+	font-size: 1.1rem;
+	color: #f2f0eb;
+}
+
+/* Column alignment of the aligned equations (Temml output) */
+.hopy-math mtd.tml-right {
+	text-align: right;
+	text-align: -webkit-right;
+}
+
+.hopy-math mtd.tml-left {
+	text-align: left;
+	text-align: -webkit-left;
+}
+
+.hopy-article table {
+	width: 100%;
+	margin: 1.25rem 0;
+	border-collapse: collapse;
+	font-size: 0.82rem;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+}
+
+.hopy-article th,
+.hopy-article td {
+	padding: 0.65rem 0.6rem;
+	border-bottom: 1px solid rgba(242, 240, 235, 0.12);
+	text-align: left;
+	vertical-align: bottom;
+}
+
+.hopy-article th {
+	border-bottom-color: rgba(242, 240, 235, 0.3);
+	font-family: 'DM Mono', monospace;
+	font-size: 0.6rem;
+	font-weight: 400;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #85817a;
+}
+
+.hopy-article th:first-child,
+.hopy-article td:first-child {
+	padding-left: 0;
+}
+
+.markdown-article.hopy-article .fineprint {
+	margin-top: 2rem;
+	font-size: 0.8rem;
+	color: #85817a;
+}
+
+.markdown-article.hopy-article .signature {
+	max-width: none;
+	margin: 1.5rem 0 0;
+	font-size: 0.8rem;
+	text-align: right;
+	color: #85817a;
+}
+
 /* Rover project */
 .rover-hero {
 	display: flex;
@@ -2070,7 +2228,8 @@ a {
 	.project-three,
 	.project-four,
 	.project-five,
-	.project-six {
+	.project-six,
+	.project-seven {
 		position: relative;
 		top: auto;
 		right: auto;
@@ -2107,6 +2266,17 @@ a {
 	.project-six {
 		grid-column: 6 / 9;
 		margin-top: 2rem;
+	}
+
+	/* First card under the title on phones */
+	.hero-intro {
+		order: -2;
+	}
+
+	.project-seven {
+		order: -1;
+		grid-column: 2 / 8;
+		margin-bottom: 1.5rem;
 	}
 
 	.project-label {
@@ -2285,6 +2455,28 @@ a {
 	.markdown-article pre {
 		margin: 1.5rem -1.1rem;
 		padding: 1rem 1.1rem;
+	}
+
+	.hopy-article-page {
+		margin: 3rem auto 4rem;
+	}
+
+	.hopy-math {
+		font-size: 0.85rem;
+	}
+
+	.hopy-article table {
+		font-size: 0.68rem;
+	}
+
+	.hopy-article th {
+		font-size: 0.5rem;
+		letter-spacing: 0;
+	}
+
+	.hopy-article th,
+	.hopy-article td {
+		padding: 0.5rem 0.2rem;
 	}
 
 	.article-content {

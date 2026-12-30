@@ -4,7 +4,7 @@ import { projects } from '../../data/projects';
 import MazeSystemMap from '../../components/MazeSystemMap.astro';
 
 export function getStaticPaths() {
-	return projects.filter((project) => project.slug !== 'capture-the-flag' && project.slug !== 'x-ray').map((project) => ({
+	return projects.filter((project) => project.slug !== 'capture-the-flag' && project.slug !== 'x-ray' && project.slug !== 'hopy').map((project) => ({
 		params: { slug: project.slug },
 		props: { project },
 	}));

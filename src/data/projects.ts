@@ -133,6 +133,19 @@ export const projects = [
 			{ label: 'Project website', url: 'https://epfl-cs358.github.io/2026fa-A-Maze-ing-solver/' },
 		],
 	},
+	{
+		slug: 'hopy',
+		title: 'Hopy',
+		category: 'Reinforcement learning',
+		homeMeta: 'RL agent',
+		year: 'Project 07',
+		index: '07',
+		image: '/hacking/hopy/cover.svg',
+		imageMode: 'dark',
+		className: 'project-seven',
+		intro: 'A Teamfight Tactics agent trained in a simulator rebuilt from recorded matches',
+		body: [],
+	},
 ] as const;
 
 export const ctfTeams = [
